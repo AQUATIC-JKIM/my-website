@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fieldwork - Jiseung Kim</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         /* --- 공통 레이아웃 스타일 --- */
         body { margin: 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #666; background-color: #fcfcfc; text-align: center; min-height: 100vh; display: flex; flex-direction: column; }
@@ -19,18 +20,18 @@
         nav a.active { color: #333; font-weight: 700; }
         nav a:hover { color: #333; }
         
-        .dropdown-content { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background-color: #fff; min-width: 120px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.05); z-index: 1; border: 1px solid #eee; padding: 5px 0; }
+        .dropdown-content { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background-color: #fff; min-width: 120px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.05); z-index: 1100; border: 1px solid #eee; padding: 5px 0; }
         .dropdown-content a { color: #999; padding: 10px 15px; display: block; text-align: center; font-size: 12px; }
         nav li:hover .dropdown-content { display: block; }
         .dropdown-content a:hover { background-color: #f9f9f9; color: #333; }
 
-        /* --- Fieldwork 갤러리 레이아웃 스타일 --- */
+        /* --- Fieldwork 레이아웃 스타일 --- */
         main { 
             flex-grow: 1; 
             display: block; 
             padding: 60px 20px 100px 20px;
             text-align: center; 
-            max-width: 960px; /* 메인 컨테이너 너비 */
+            max-width: 960px;
             margin: 0 auto; 
             width: 100%;
             box-sizing: border-box;
@@ -42,13 +43,42 @@
             margin-bottom: 15px; 
             letter-spacing: 1px; 
         }
-        .desc-text { font-size: 15px; color: #999; margin-bottom: 50px; }
+        .desc-text { font-size: 15px; color: #999; margin-bottom: 40px; }
+
+        /* --- iNaturalist 지도 스타일 --- */
+        .inat-map-section {
+            margin-bottom: 60px;
+            text-align: left;
+        }
+        #inat-map {
+            width: 100%;
+            height: 450px;
+            border-radius: 4px;
+            border: 1px solid #eee;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 1;
+        }
+        .map-caption {
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+            text-align: right;
+        }
+        .map-caption a {
+            color: #666;
+            text-decoration: none;
+        }
+        .map-caption a:hover {
+            color: #007bff;
+            text-decoration: underline;
+        }
 
         /* CSS Grid를 활용한 2열 갤러리 */
         .fieldwork-gallery {
             display: grid;
             grid-template-columns: repeat(2, 1fr); 
-            gap: 60px 40px; /* 세로 간격 60px, 가로 간격 40px */
+            gap: 60px 40px;
             list-style: none;
             padding: 0;
             margin: 0;
@@ -62,7 +92,7 @@
             display: flex;
             flex-direction: column;
             text-decoration: none;
-            text-align: left; /* 텍스트 왼쪽 정렬 */
+            text-align: left;
             width: 100%;
         }
 
@@ -70,12 +100,12 @@
         .fw-info {
             display: flex;
             flex-direction: column;
-            margin-bottom: 8px; /* 사진과 텍스트 사이 간격 */
+            margin-bottom: 8px;
         }
 
         .fw-title {
             color: #444;
-            font-size: 18px; /* 제목 폰트 크기 */
+            font-size: 18px;
             font-weight: 600;
             margin-bottom: 2px;
             transition: color 0.3s;
@@ -91,7 +121,7 @@
         /* 썸네일 이미지 (정사각형 형태) */
         .fw-thumbnail {
             width: 100%;
-            aspect-ratio: 1 / 1; /* ★ 가로세로 1:1 완벽한 정사각형으로 변경 */
+            aspect-ratio: 1 / 1;
             overflow: hidden;
             border-radius: 4px; 
             background-color: #eaeaea;
@@ -116,6 +146,9 @@
 
         /* 모바일 환경 */
         @media (max-width: 768px) {
+            #inat-map {
+                height: 320px;
+            }
             .fieldwork-gallery {
                 grid-template-columns: 1fr; 
                 gap: 40px;
@@ -134,7 +167,6 @@
 
         .naver-icon span { width: 20px; height: 20px; background-color: #888; color: #fff; border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background-color 0.3s ease; }
         .naver-icon:hover span { background-color: #333; }
-        
     </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -165,6 +197,14 @@
     <main>
         <h2>Fieldwork</h2>
         <p class="desc-text">Records of insect collecting trips and field expeditions.</p>
+
+        <!-- iNaturalist 관찰 지도 -->
+        <div class="inat-map-section">
+            <div id="inat-map"></div>
+            <p class="map-caption">
+                Observations via <a href="https://www.inaturalist.org/observations?user_id=jimenn_kim" target="_blank">iNaturalist (@jimenn_kim)</a>
+            </p>
+        </div>
 
         <ul class="fieldwork-gallery">
             <li>
@@ -234,7 +274,9 @@
         </div>
     </footer>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
+        // 네비게이션 활성화
         const currentPage = window.location.pathname.split("/").pop() || "index.html";
         const navLinks = document.querySelectorAll("#nav-list a");
         navLinks.forEach(link => {
@@ -245,6 +287,17 @@
                 }
             }
         });
+
+        // iNaturalist 지도 초기화 (초기 중심: 한국, 줌 레벨: 6)
+        const map = L.map('inat-map').setView([36.0, 127.8], 6);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.tileLayer('https://api.inaturalist.org/v1/points/{z}/{x}/{y}.png?user_id=jimenn_kim', {
+            attribution: 'Observations &copy; iNaturalist'
+        }).addTo(map);
     </script>
 </body>
 </html>
