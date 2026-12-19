@@ -1,178 +1,208 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Works - Jiseung Kim</title>
-    <style>
-        /* --- 공통 레이아웃 스타일 --- */
-        body { margin: 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #666; background-color: #fff; text-align: center; min-height: 100vh; display: flex; flex-direction: column; }
-        header { padding: 40px 0 20px 0; flex-shrink: 0; }
-        .lab-name { font-size: 30px; font-weight: 700; letter-spacing: 2px; color: #777; text-transform: uppercase; }
-        .univ-name { font-size: 19px; font-weight: 100; font-style: italic; color: #ccc; margin-left: 15px; letter-spacing: 2px; font-family: 'Segoe UI', sans-serif; }
-        
-        /* 네비게이션 스타일 */
-        nav { border-top: 1px solid #eee; border-bottom: 1px solid #eee; flex-shrink: 0; }
-        nav ul { list-style: none; display: flex; justify-content: center; padding: 0; margin: 0; gap: 35px; }
-        nav li { position: relative; padding: 12px 0; }
-        nav a { text-decoration: none; color: #999; font-size: 13px; transition: all 0.3s; }
-        nav a.active { color: #333; font-weight: 700; }
-        nav a:hover { color: #333; }
-        
-        .dropdown-content { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background-color: #fff; min-width: 1200px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.05); z-index: 1; border: 1px solid #eee; padding: 5px 0; }
-        /* 드롭다운 너비 수정 */
-        .dropdown-content { min-width: 120px; }
-        .dropdown-content a { color: #999; padding: 10px 15px; display: block; text-align: center; font-size: 12px; }
-        nav li:hover .dropdown-content { display: block; }
-        .dropdown-content a:hover { background-color: #f9f9f9; color: #333; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Works - Jiseung Kim</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 
-        /* --- Works 섹션 스타일 및 여백 최적화 --- */
-        main { 
-            flex-grow: 1; 
-            display: block; 
-            padding: 30px 20px 60px 20px; /* 상단 여백 축소 적용 */
-            text-align: left; 
-            max-width: 1000px; 
-            margin: 0 auto; 
-        }
-
-        .works-container {
-            text-align: left;
-            max-width: 600px;
-            margin: 40px auto 0 auto; /* 제목이 없으므로 상단 마진을 약간 둠 */
-        }
-
-        .works-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .works-list li {
-            font-size: 24px;
-            font-weight: 500;
-            margin-bottom: 35px;
-            position: relative;
-            padding-left: 30px;
-        }
-
-        /* 파란색 사각형 불렛 포인트 */
-        .works-list li::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 10px;
-            height: 10px;
-            background-color: #007bff;
-            border-radius: 2px;
-        }
-
-        .works-list a {
-            text-decoration: none;
-            color: #444;
-            transition: color 0.3s;
-        }
-
-        .works-list a:hover {
-            color: #007bff;
-            text-decoration: underline;
-        }
-
-        /* --- 푸터 스타일 및 회색 아이콘 --- */
-        footer { border-top: 1px solid #eee; padding: 40px 50px; display: flex; justify-content: center; flex-shrink: 0; }
-        .footer-container { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; max-width: 1200px; }
-        .footer-info { font-size: 13px; line-height: 1.8; color: #555; text-align: left; }
-        .footer-info a { color: #007bff; text-decoration: none; }
-
-        .footer-social { display: flex; gap: 20px; align-items: center; padding-top: 10px; }
-        .social-icon { color: #888; font-size: 20px; text-decoration: none; transition: color 0.3s ease; display: flex; align-items: center; justify-content: center; }
-        .social-icon:hover { color: #333; }
-
-        .naver-icon span { width: 20px; height: 20px; background-color: #888; color: #fff; border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background-color 0.3s ease; }
-        .naver-icon:hover span { background-color: #333; }
-        
-        @keyframes fade { from { opacity: .4 } to { opacity: 1 } }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
-
-    <header>
-        <span class="lab-name">JISEUNG KIM WEBSITE</span>
-        <span class="univ-name">Jeonbuk National University</span>
-    </header>
-
-    <nav>
-        <ul id="nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="profile.html">Profile</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li>
-                <a href="works.html">Works</a>
-                <div class="dropdown-content">
-                    <a href="publications.html">Publications</a>
-                    <a href="presentations.html">Presentations</a>
-                </div>
-            </li>
-            <li><a href="fieldwork.html">Fieldwork</a></li>
-            <li><a href="archive.html">Archive</a></li>
-        </ul>
-    </nav>
-
-    <main>
-        <div class="works-container">
-            <ul class="works-list">
-                <li><a href="publications.html">Publications</a></li>
-                <li><a href="presentations.html">Presentations</a></li>
-            </ul>
+<body id="top" class="works">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 헤더와 메뉴 (모든 페이지 동일: 메뉴를 바꾸면 다른 페이지도 똑같이 고쳐 주세요) -->
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" aria-label="Jiseung Kim Website home">
+        <span>Jiseung Kim Website<small>Jeonbuk National University</small></span>
+      </a>
+      <button class="burger circle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav id="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="research.html">Research</a>
+        <div class="menu">
+          <a href="works.html" aria-current="page">Works</a>
+          <div class="submenu">
+            <a href="works.html#publications">Publications</a>
+            <a href="works.html#presentations">Presentations</a>
+          </div>
         </div>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-info">
-                <strong>김지승 ©2026 Jiseung Kim</strong><br>
-                <span>
-                    Email: <a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a> (UNIVERSITY), 
-                    <a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a> (PRIVATE)
-                </span><br><br>
-                <span>
-                    <a href="https://www.jbnu.ac.kr" target="_blank" style="color: #444; font-weight: 500;">전북대학교 (Jeonbuk National University)</a><br>
-                    (54896) 전북특별자치도 전주시 덕진구 백제대로 567
-                </span>
-            </div>
-
-            <div class="footer-social">
-                <a href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" title="ResearchGate" class="social-icon">
-                    <i class="fab fa-researchgate"></i>
-                </a>
-                <a href="https://www.instagram.com/k_js_00" target="_blank" title="Instagram" class="social-icon">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://x.com/jiseungKim00" target="_blank" title="X" class="social-icon">
-                    <i class="fa-brands fa-x-twitter"></i>
-                </a>
-                <a href="https://blog.naver.com/deyrolli" target="_blank" title="Naver Blog" class="social-icon naver-icon">
-                    <span>N</span>
-                </a>
-            </div>
+        <a href="fieldwork.html">Fieldwork</a>
+        <a href="archive.html">Archive</a>
+        <!-- 햄버거 메뉴에서만 보이며, 누르면 하단 연락처가 팝업으로 뜹니다 -->
+        <a class="contact-link" href="#contact" aria-haspopup="dialog">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- 본문 -->
+  <main id="main" class="wrap" tabindex="-1">
+    <!-- 제목과 탭. 탭 옆의 개수는 아래 항목을 세어 자동으로 표시됩니다. -->
+    <div class="intro works-head">
+      <h1>Works</h1>
+      <div class="tabs switch">
+        <a href="#publications">Publications <small></small></a>
+        <a href="#presentations">Presentations <small></small></a>
+      </div>
+    </div>
+    <!-- 논문. 추가할 때 article.paper를 통째로 복사하고 id와 data-group을 새 이름으로 맞춰 주세요. -->
+    <section data-view="publications" aria-label="Publications">
+    <article class="paper" id="Nemo">
+      <div class="meta">2026 &nbsp; / &nbsp; <em>Biodiversity Data Journal</em></div>
+        <h2><a href="https://doi.org/10.3897/BDJ.14.e203903">New report of two Nemoleontinae species from the Korean Peninsula (Neuroptera, Myrmeleontiformia, Myrmeleontidae) <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2>
+      <details open class="fold">
+        <summary><strong>Kim, Jiseung</strong>, Jaegwan Yang, and Sora Kim.</summary>
+        <div class="citation">
+        <p><em>Biodiversity Data Journal</em> 14 (2026): e203903.</p>
+        <a class="link" href="https://doi.org/10.3897/BDJ.14.e203903">DOI: 10.3897/BDJ.14.e203903 <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="plates">
+          <button class="photo plate" type="button" data-group="Nemo" data-full="Nemo_1.jpg" aria-label="Enlarge Nemoleontinae Plate 1"><img src="assets/Nemo_1.webp" alt="Nemoleontinae Plate 1" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+          <button class="photo plate" type="button" data-group="Nemo" data-full="Nemo_2.jpg" aria-label="Enlarge Nemoleontinae Plate 2"><img src="assets/Nemo_2.webp" alt="Nemoleontinae Plate 2" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+          <button class="photo plate" type="button" data-group="Nemo" data-full="Nemo_3.jpg" aria-label="Enlarge Nemoleontinae Plate 3"><img src="assets/Nemo_3.webp" alt="Nemoleontinae Plate 3" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+      </div>
+      </details>
+    </article>
+    <article class="paper" id="myr">
+      <div class="meta">2025 &nbsp; / &nbsp; <em>ZooKeys</em></div>
+        <h2><a href="https://doi.org/10.3897/zookeys.1262.133221">A taxonomic review of the family Myrmeleontidae Latreille (Neuroptera, Myrmeleontiformia) from the Korean peninsula, highlighting the conservation value of this family <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2>
+      <details open class="fold">
+        <summary><strong>Kim, Jiseung</strong>, Neung-Ho Ahn, and Sora Kim.</summary>
+        <div class="citation">
+        <p><em>ZooKeys</em> 1262 (2025): 97.</p>
+        <a class="link" href="https://doi.org/10.3897/zookeys.1262.133221">DOI: 10.3897/zookeys.1262.133221 <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="plates">
+          <button class="photo plate" type="button" data-group="myr" data-full="myr_1.jpg" aria-label="Enlarge Myrmeleontidae Plate 1"><img src="assets/myr_1.webp" alt="Myrmeleontidae Plate 1" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+          <button class="photo plate" type="button" data-group="myr" data-full="myr_2.jpg" aria-label="Enlarge Myrmeleontidae Plate 2"><img src="assets/myr_2.webp" alt="Myrmeleontidae Plate 2" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+          <button class="photo plate" type="button" data-group="myr" data-full="myr_3.jpg" aria-label="Enlarge Myrmeleontidae Plate 3"><img src="assets/myr_3.webp" alt="Myrmeleontidae Plate 3" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+      </div>
+      </details>
+    </article>
+    <article class="paper" id="xeno">
+      <div class="meta">2025 &nbsp; / &nbsp; <em>Biodiversity Data Journal</em></div>
+        <h2><a href="https://doi.org/10.3897/BDJ.13.e165218">First report <em>Xenocorixa vittipennis</em> (Horváth) (Hemiptera, Corixoidea, Corixidae) from South Korea and checklist of the Korean Corixoidea <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h2>
+      <details open class="fold">
+        <summary><strong>Kim, Jiseung</strong>, and Sora Kim.</summary>
+        <div class="citation">
+        <p><em>Biodiversity Data Journal</em> 13 (2025): e165218.</p>
+        <a class="link" href="https://doi.org/10.3897/BDJ.13.e165218">DOI: 10.3897/BDJ.13.e165218 <svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div class="plates">
+          <button class="photo plate" type="button" data-group="xeno" data-full="xeno_1.jpg" aria-label="Enlarge Xenocorixa Plate 1"><img src="assets/xeno_1.webp" alt="Xenocorixa Plate 1" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+          <button class="photo plate" type="button" data-group="xeno" data-full="xeno_2.jpg" aria-label="Enlarge Xenocorixa Plate 2"><img src="assets/xeno_2.webp" alt="Xenocorixa Plate 2" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+          <button class="photo plate" type="button" data-group="xeno" data-full="xeno_3.jpg" aria-label="Enlarge Xenocorixa Plate 3"><img src="assets/xeno_3.webp" alt="Xenocorixa Plate 3" loading="lazy"><span class="enlarge" aria-hidden="true"></span></button>
+      </div>
+      </details>
+    </article>
+    </section>
+    <!-- 발표. 추가할 때 해당 연도 안에 details.talk를 복사하고 data-type(Oral/Poster)과 id를 바꿔 주세요.
+         새 연도는 section.year를 만들고 select#year에도 한 줄 추가합니다. -->
+    <section data-view="presentations" aria-label="Presentations">
+    <div class="filters">
+      <div class="switch" aria-label="Presentation type" role="group">
+        <button aria-pressed="true">All</button><button aria-pressed="false">Oral</button><button aria-pressed="false">Poster</button>
+      </div>
+      <select id="year" aria-label="Presentation year">
+        <option value="">All years</option>
+        <option value="y2026">2026</option>
+        <option value="y2025">2025</option>
+        <option value="y2024">2024</option>
+        <option value="y2023">2023</option>
+      </select>
+    </div>
+    <section class="year" id="y2026"><h2>2026</h2>
+    <div>
+      <details open class="talk fold" data-type="Oral" id="gerromorpha">
+        <summary><span class="badge">Oral</span><span>A taxonomic review of the infraorder Gerromorpha Popov (Hemiptera: Heteroptera) from the Korean Peninsula</span></summary>
+        <p><strong>Kim, Jiseung</strong>, and Sora Kim. 2026 Fall Academic Conference of The Korean Society of Systematic Zoology.</p>
+      </details>
+      <details open class="talk fold" data-type="Oral" id="giant">
+        <summary><span class="badge">Oral</span><span>Biogeographical study of the giant water strider in East Asia</span></summary>
+        <p><strong>Kim, Jiseung</strong>, and Sora Kim. 2026 Fall International Conference of KSAE (Korean Society of Applied Entomology).</p>
+      </details>
+      <details open class="talk fold" data-type="Poster" id="talk-3">
+        <summary><span class="badge">Poster</span><span>Aquatic and semiaquatic Hemiptera of Jeju Island, with three newly recorded species</span></summary>
+        <p><strong>Kim, Jiseung</strong>, and Sora Kim. 2026 Fall International Conference of KSAE (Korean Society of Applied Entomology).</p>
+      </details>
+      <details open class="talk fold" data-type="Poster" id="talk-4">
+        <summary><span class="badge">Poster</span><span>First record of the family Limnichidae Erichson, 1846 from the Korean Peninsula</span></summary>
+        <p><strong>Kim, Jiseung</strong>, Seunghyun Lee, and Sora Kim. 2026 Fall International Conference of KSAE (Korean Society of Applied Entomology).</p>
+      </details>
+      <details open class="talk fold" data-type="Poster" id="talk-5">
+        <summary><span class="badge">Poster</span><span>Four newly recorded shore bugs (Heteroptera: Leptopodomorpha: Saldidae) from the Korean Peninsula</span></summary>
+        <p><strong>Kim, Jiseung</strong>, Jihwan Park, and Sora Kim. 2026 Fall International Conference of KSAE (Korean Society of Applied Entomology).</p>
+      </details>
+      <details open class="talk fold" data-type="Oral" id="talk-6">
+        <summary><span class="badge">Oral</span><span>A taxonomic review of the family Myrmeleontidae Latreille (Neuroptera: Myrmeleontiformia) from the Korean Peninsula</span></summary>
+        <p><strong>Kim, Jiseung</strong>, and Sora Kim. Korean Society of Applied Entomology (KSAE) Spring Conference, Cheongju, South Korea.</p>
+      </details>
+      <details open class="talk fold" data-type="Poster" id="talk-7">
+        <summary><span class="badge">Poster</span><span>Pictorial key of the family Myrmeleontidae Latreille (Neuroptera: Myrmeleontiformia) from the Korean Peninsula</span></summary>
+        <p><strong>Kim, Jiseung</strong>, and Sora Kim. Korean Society of Applied Entomology (KSAE) Spring Conference, Cheongju, South Korea.</p>
+      </details>
+    </div></section>
+    <section class="year" id="y2025"><h2>2025</h2>
+    <div>
+      <details open class="talk fold" data-type="Oral" id="talk-8">
+        <summary><span class="badge">Oral</span><span>A taxonomic review of the superfamily Gerroidea Leach (Hemiptera: Gerromorpha) in Korea</span></summary>
+        <p><strong>Kim, Jiseung</strong>, and Sora Kim. Korean Society of Applied Entomology (KSAE) Autumn Conference, Seogwipo, South Korea.</p>
+      </details>
+      <details open class="talk fold" data-type="Poster" id="talk-9">
+        <summary><span class="badge">Poster</span><span>First report of genus <em>Xenocorixa</em> Hungerford (Hemiptera: Corixidae) in Korea</span></summary>
+        <p><strong>Kim, Jiseung</strong>, and Sora Kim. Korean Society of Applied Entomology (KSAE) Spring Conference, Hongcheon, South Korea.</p>
+      </details>
+    </div></section>
+    <section class="year" id="y2024"><h2>2024</h2>
+    <div>
+      <details open class="talk fold" data-type="Oral" id="talk-10">
+        <summary><span class="badge">Oral</span><span>A historical review of the classification of superfamily Gerroidea (Hemiptera: Gerromorpha) in Korea</span></summary>
+        <p><strong>Kim, Jiseung</strong>, and Sora Kim. Korean Society of Applied Entomology (KSAE) Autumn Conference, Hwaseong, South Korea.</p>
+      </details>
+    </div></section>
+    <section class="year" id="y2023"><h2>2023</h2>
+    <div>
+      <details open class="talk fold" data-type="Poster" id="talk-11">
+        <summary><span class="badge">Poster</span><span>First record of the water strider <em>Rhagadotarsus</em> Breddin (Hemiptera: Gerridae: Rhagadotarsinae) in Korea</span></summary>
+        <p><strong>Kim, Jiseung</strong>. Korean Society of Applied Entomology (KSAE) Autumn Conference, Pyeongchang, South Korea.</p>
+      </details>
+      <details open class="talk fold" data-type="Poster" id="talk-12">
+        <summary><span class="badge">Poster</span><span>Confirmation on the presence of <em>Cybister tripunctatus lateralis</em> (Fabricius, 1798) (Coleoptera: Dytiscidae: Cybistrinae) in Korea</span></summary>
+        <p><strong>Kim, Jiseung</strong>. Korean Society of Applied Entomology (KSAE) Spring Conference, Cheongju, South Korea.</p>
+      </details>
+    </div></section>
+    </section>
+  </main>
+  <!-- 하단 연락처 (모든 페이지 동일, Contact 팝업도 이 내용을 씁니다) -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="affiliation">
+          <strong><span lang="ko">김지승</span> ©2026 Jiseung Kim</strong>
+          <p><a href="https://www.jbnu.ac.kr"><span lang="ko">전북대학교</span> (Jeonbuk National University)</a></p>
+          <p lang="ko">(54896) 전북특별자치도 전주시 덕진구 백제대로 567</p>
         </div>
-    </footer>
-
-    <script>
-        const currentPage = window.location.pathname.split("/").pop() || "index.html";
-        const navLinks = document.querySelectorAll("#nav-list a");
-
-        navLinks.forEach(link => {
-            const linkPage = link.getAttribute("href");
-            if (linkPage === currentPage) {
-                link.classList.add("active");
-                if (link.closest(".dropdown-content")) {
-                    link.closest("li").querySelector("a").classList.add("active");
-                }
-            }
-        });
-    </script>
+        <div class="emails">
+          <span>Email (University)</span><a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a>
+          <span>Email (Private)</span><a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a>
+        </div>
+        <div class="socials">
+          <a class="social" href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><img src="assets/researchgate.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://www.instagram.com/k_js_00" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="assets/instagram.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://x.com/jiseungKim00" target="_blank" rel="noopener" aria-label="X" title="X"><img src="assets/x-twitter.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://blog.naver.com/deyrolli" target="_blank" rel="noopener" aria-label="Naver Blog" title="Naver Blog"><span aria-hidden="true">N</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- 사진을 눌렀을 때 크게 보여 주는 창 -->
+  <dialog id="viewer" aria-label="Photo viewer">
+    <div class="viewer-bar">
+      <a class="original circle" href="image1.jpg" target="_blank" rel="noopener" aria-label="Open original" title="Open original"><svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="circle" aria-label="Close photo viewer" data-action="close"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+    <button type="button" class="full-photo" aria-label="Zoom" aria-pressed="false"></button>
+    <div class="photo-bar"><button type="button" class="circle" aria-label="Previous photo" data-action="prev"><svg class="icon i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="position" aria-live="polite"></span><button type="button" class="circle" aria-label="Next photo" data-action="next"><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </dialog>
 </body>
 </html>

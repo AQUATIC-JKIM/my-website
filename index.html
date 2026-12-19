@@ -1,226 +1,101 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jiseung Kim Website</title>
-    <style>
-        body {
-            margin: 0; padding: 0;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            color: #666; background-color: #fff;
-            text-align: center;
-            min-height: 100vh;
-            display: flex; flex-direction: column;
-        }
-
-        header { padding: 40px 0 20px 0; flex-shrink: 0; }
-
-        .lab-name { 
-            font-size: 30px; 
-            font-weight: 700;
-            letter-spacing: 2px; 
-            color: #777; 
-            text-transform: uppercase; 
-        }
-
-        .univ-name { 
-            font-size: 19px; 
-            font-weight: 100; 
-            font-style: italic; 
-            color: #ccc; 
-            margin-left: 15px; 
-            letter-spacing: 2px; 
-            font-family: 'Segoe UI', sans-serif; 
-        }
-
-        /* --- 네비게이션 스타일 --- */
-        nav { border-top: 1px solid #eee; border-bottom: 1px solid #eee; flex-shrink: 0; }
-        nav ul { list-style: none; display: flex; justify-content: center; padding: 0; margin: 0; gap: 35px; }
-        nav li { position: relative; padding: 12px 0; }
-        nav a { text-decoration: none; color: #999; font-size: 13px; transition: all 0.3s; }
-        
-        nav a.active {
-            color: #333;
-            font-weight: 700;
-        }
-        
-        nav a:hover { color: #333; }
-
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #fff;
-            min-width: 120px;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.05);
-            z-index: 1;
-            border: 1px solid #eee;
-            padding: 5px 0;
-        }
-        .dropdown-content a { color: #999; padding: 10px 15px; display: block; text-align: center; font-size: 12px; }
-        nav li:hover .dropdown-content { display: block; }
-        .dropdown-content a:hover { background-color: #f9f9f9; color: #333; }
-
-        /* 메인 및 슬라이드쇼 */
-        main { flex-grow: 1; display: flex; align-items: center; justify-content: center; position: relative; padding: 40px 20px; }
-        .mySlides { display: none; max-width: 100%; max-height: 70vh; width: auto; height: auto; object-fit: contain; animation: fade 1.5s; }
-
-        /* 푸터 스타일 */
-        footer {
-            border-top: 1px solid #eee;
-            padding: 40px 50px;
-            display: flex;
-            justify-content: center; /* 중앙 정렬 컨테이너를 위해 추가 */
-            flex-shrink: 0;
-        }
-
-        .footer-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            width: 100%;
-            max-width: 1200px;
-        }
-
-        .footer-info { font-size: 13px; line-height: 1.8; color: #555; text-align: left; }
-        .footer-info a { color: #007bff; text-decoration: none; }
-
-        /* 아이콘 회색톤 스타일링 */
-        .footer-social { display: flex; gap: 20px; align-items: center; padding-top: 10px; }
-        
-        .social-icon {
-            color: #888; /* 요청하신 회색 설정 */
-            font-size: 20px;
-            text-decoration: none;
-            transition: color 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .social-icon:hover {
-            color: #333; /* 마우스 올리면 조금 더 진하게 */
-        }
-
-        /* 네이버 블로그 커스텀 회색 아이콘 */
-        .naver-icon span {
-            width: 20px;
-            height: 20px;
-            background-color: #888;
-            color: #fff;
-            border-radius: 50%;
-            font-size: 11px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.3s ease;
-        }
-
-        .naver-icon:hover span {
-            background-color: #333;
-        }
-
-        @keyframes fade { from { opacity: .4 } to { opacity: 1 } }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jiseung Kim Website</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
-<body>
-
-    <header>
-        <span class="lab-name">JISEUNG KIM WEBSITE</span>
-        <span class="univ-name">Jeonbuk National University</span>
-    </header>
-
-    <nav>
-        <ul id="nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="profile.html">Profile</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li>
-                <a href="works.html">Works</a>
-                <div class="dropdown-content">
-                    <a href="publications.html">Publications</a>
-                    <a href="presentations.html">Presentations</a>
-                </div>
-            </li>
-            <li><a href="fieldwork.html">Fieldwork</a></li>
-            <li><a href="archive.html">Archive</a></li>
-        </ul>
-    </nav>
-
-    <main>
-        <div class="slide-container">
-            <img class="mySlides" src="image1.jpg">
-            <img class="mySlides" src="image2.jpg">
-            <img class="mySlides" src="image3.jpg">
-            <img class="mySlides" src="image4.jpg">
-            <img class="mySlides" src="image5.jpg">
-            <img class="mySlides" src="image6.jpg">
-            <img class="mySlides" src="image7.jpg">
+<body id="top" class="index">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 헤더와 메뉴 (모든 페이지 동일: 메뉴를 바꾸면 다른 페이지도 똑같이 고쳐 주세요) -->
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" aria-label="Jiseung Kim Website home">
+        <span>Jiseung Kim Website<small>Jeonbuk National University</small></span>
+      </a>
+      <button class="burger circle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav id="nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="research.html">Research</a>
+        <div class="menu">
+          <a href="works.html">Works</a>
+          <div class="submenu">
+            <a href="works.html#publications">Publications</a>
+            <a href="works.html#presentations">Presentations</a>
+          </div>
         </div>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-info">
-                <strong style="font-size: 15px; color: #333;">김지승 ©2026 Jiseung Kim</strong><br>
-                <span>
-                    Email: <a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a> (UNIVERSITY), 
-                    <a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a> (PRIVATE)
-                </span><br><br>
-                <span>
-                    <a href="https://www.jbnu.ac.kr" target="_blank" style="color: #444; font-weight: 500;">전북대학교 (Jeonbuk National University)</a><br>
-                    (54896) 전북특별자치도 전주시 덕진구 백제대로 567
-                </span>
-            </div>
-
-            <div class="footer-social">
-                <a href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" title="ResearchGate" class="social-icon">
-                    <i class="fab fa-researchgate"></i>
-                </a>
-                <a href="https://www.instagram.com/k_js_00" target="_blank" title="Instagram" class="social-icon">
-                    <i class="fab fa-instagram"></i>
-                </a>
-    <a href="https://x.com/jiseungKim00" target="_blank" title="X" class="social-icon">
-    <i class="fa-brands fa-x-twitter"></i> </a>
-                </a>
-                <a href="https://blog.naver.com/deyrolli" target="_blank" title="Naver Blog" class="social-icon naver-icon">
-                    <span>N</span>
-                </a>
-            </div>
+        <a href="fieldwork.html">Fieldwork</a>
+        <a href="archive.html">Archive</a>
+        <!-- 햄버거 메뉴에서만 보이며, 누르면 하단 연락처가 팝업으로 뜹니다 -->
+        <a class="contact-link" href="#contact" aria-haspopup="dialog">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- 본문 -->
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Jiseung Kim</h1>
+        <p>Jeonbuk National University</p>
+      </div>
+      <figure class="showcase" aria-label="Insect photographs" aria-roledescription="carousel">
+        <div class="stage">
+          <button class="photo" type="button" data-group="slides" data-full="image2.jpg" aria-label="Enlarge photo 1"><img src="assets/image2.webp" alt="" loading="eager"><span class="enlarge" aria-hidden="true"></span></button>
+          <button type="button" class="circle" aria-label="Previous photo" data-action="prev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" class="circle" aria-label="Next photo" data-action="next"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-    </footer>
-
-    <script>
-        let slideIndex = 0;
-        showSlides();
-        function showSlides() {
-            let i;
-            let slides = document.getElementsByClassName("mySlides");
-            if (slides.length === 0) return;
-            for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
-            slideIndex++;
-            if (slideIndex > slides.length) {slideIndex = 1}    
-            slides[slideIndex-1].style.display = "block";  
-            setTimeout(showSlides, 5000); 
-        }
-
-        const currentPage = window.location.pathname.split("/").pop() || "index.html";
-        const navLinks = document.querySelectorAll("#nav-list a");
-
-        navLinks.forEach(link => {
-            const linkPage = link.getAttribute("href");
-            if (linkPage === currentPage) {
-                link.classList.add("active");
-                if (link.closest(".dropdown-content")) {
-                    link.closest("li").querySelector("a").classList.add("active");
-                }
-            }
-        });
-    </script>
+        <figcaption>
+          <span class="fig" aria-live="polite">1 / 7</span>
+          <div class="dots" role="group" aria-label="Choose a photo"></div>
+          <button type="button" class="circle autoplay" aria-label="Pause slideshow" data-action="autoplay" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 6.5v11M15.5 6.5v11"/></svg></button>
+        </figcaption>
+        <!-- 홈 사진 목록: data-src는 화면용(가벼운 webp), data-original은 크게 볼 때 쓰는 원본.
+             사진을 추가하려면 li 한 줄을 복사해 파일 이름만 바꾸면 됩니다. -->
+        <ol hidden>
+          <li data-src="assets/image2.webp" data-original="image2.jpg"></li>
+          <li data-src="assets/image1.webp" data-original="image1.jpg"></li>
+          <li data-src="assets/image3.webp" data-original="image3.jpg"></li>
+          <li data-src="assets/image4.webp" data-original="image4.jpg"></li>
+          <li data-src="assets/image5.webp" data-original="image5.jpg"></li>
+          <li data-src="assets/image6.webp" data-original="image6.jpg"></li>
+          <li data-src="assets/image7.webp" data-original="image7.jpg"></li>
+        </ol>
+      </figure>
+    </div>
+  </main>
+  <!-- 하단 연락처 (모든 페이지 동일, Contact 팝업도 이 내용을 씁니다) -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="affiliation">
+          <strong><span lang="ko">김지승</span> ©2026 Jiseung Kim</strong>
+          <p><a href="https://www.jbnu.ac.kr"><span lang="ko">전북대학교</span> (Jeonbuk National University)</a></p>
+          <p lang="ko">(54896) 전북특별자치도 전주시 덕진구 백제대로 567</p>
+        </div>
+        <div class="emails">
+          <span>Email (University)</span><a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a>
+          <span>Email (Private)</span><a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a>
+        </div>
+        <div class="socials">
+          <a class="social" href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><img src="assets/researchgate.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://www.instagram.com/k_js_00" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="assets/instagram.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://x.com/jiseungKim00" target="_blank" rel="noopener" aria-label="X" title="X"><img src="assets/x-twitter.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://blog.naver.com/deyrolli" target="_blank" rel="noopener" aria-label="Naver Blog" title="Naver Blog"><span aria-hidden="true">N</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- 사진을 눌렀을 때 크게 보여 주는 창 -->
+  <dialog id="viewer" aria-label="Photo viewer">
+    <div class="viewer-bar">
+      <a class="original circle" href="image1.jpg" target="_blank" rel="noopener" aria-label="Open original" title="Open original"><svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="circle" aria-label="Close photo viewer" data-action="close"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+    <button type="button" class="full-photo" aria-label="Zoom" aria-pressed="false"></button>
+    <div class="photo-bar"><button type="button" class="circle" aria-label="Previous photo" data-action="prev"><svg class="icon i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="position" aria-live="polite"></span><button type="button" class="circle" aria-label="Next photo" data-action="next"><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </dialog>
 </body>
 </html>

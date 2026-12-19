@@ -1,115 +1,64 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Archive - Jiseung Kim</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        /* --- 공통 레이아웃 스타일 --- */
-        body { margin: 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #666; background-color: #fff; text-align: center; min-height: 100vh; display: flex; flex-direction: column; }
-        header { padding: 40px 0 20px 0; flex-shrink: 0; }
-        .lab-name { font-size: 30px; font-weight: 700; letter-spacing: 2px; color: #777; text-transform: uppercase; }
-        .univ-name { font-size: 19px; font-weight: 100; font-style: italic; color: #ccc; margin-left: 15px; letter-spacing: 2px; font-family: 'Segoe UI', sans-serif; }
-        
-        /* 네비게이션 스타일 */
-        nav { border-top: 1px solid #eee; border-bottom: 1px solid #eee; flex-shrink: 0; }
-        nav ul { list-style: none; display: flex; justify-content: center; padding: 0; margin: 0; gap: 35px; }
-        nav li { position: relative; padding: 12px 0; }
-        nav a { text-decoration: none; color: #999; font-size: 13px; transition: all 0.3s; }
-        nav a.active { color: #333; font-weight: 700; }
-        nav a:hover { color: #333; }
-        
-        .dropdown-content { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background-color: #fff; min-width: 120px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.05); z-index: 1; border: 1px solid #eee; padding: 5px 0; }
-        .dropdown-content a { color: #999; padding: 10px 15px; display: block; text-align: center; font-size: 12px; }
-        nav li:hover .dropdown-content { display: block; }
-
-        /* --- Archive 섹션 스타일 --- */
-        main { flex-grow: 1; display: block; text-align: left; background-color: #fafafa; padding-bottom: 80px; }
-        .section-inner { max-width: 1000px; margin: 0 auto; padding: 40px 20px 0 20px; background-color: #fff; box-shadow: 0 0 20px rgba(0,0,0,0.02); min-height: 600px; border-radius: 8px; margin-top: 40px;}
-        
-        .archive-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 30px; }
-        .archive-header h2 { font-size: 28px; color: #333; margin: 0; }
-        .archive-controls button { background-color: #f0f0f0; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; color: #555; font-size: 13px; transition: background 0.2s; margin-left: 10px; }
-        .archive-controls button:hover { background-color: #e0e0e0; color: #333; }
-
-        /* 트리뷰(Taxonomy Tree) 스타일 */
-        .taxonomy-tree { font-size: 14.5px; line-height: 1.6; color: #444; }
-        .taxonomy-tree ul { list-style-type: none; padding-left: 24px; border-left: 1px dashed #ddd; margin-left: 8px; }
-        .taxonomy-tree > ul { border-left: none; padding-left: 0; margin-left: 0; }
-        .taxonomy-tree li { margin: 6px 0; position: relative; }
-        
-        details > summary { cursor: pointer; list-style: none; display: flex; align-items: center; transition: color 0.2s; padding: 3px 0; }
-        details > summary::-webkit-details-marker { display: none; }
-        details > summary::before { content: '\f0da'; font-family: 'Font Awesome 6 Free'; font-weight: 900; display: inline-block; width: 16px; margin-right: 5px; color: #aaa; transition: transform 0.2s; }
-        details[open] > summary::before { transform: rotate(90deg); color: #007bff; }
-        details > summary:hover { color: #007bff; }
-        
-        /* 터미널 노드(종) 스타일 */
-        .species-item { padding-left: 21px; display: flex; align-items: center; }
-        .species-item::before { content: '\f111'; font-family: 'Font Awesome 6 Free'; font-weight: 400; font-size: 6px; position: absolute; left: 5px; top: 12px; color: #ccc; }
-
-        /* 분류군 텍스트 스타일 */
-        .rank { font-size: 12px; font-weight: bold; color: #888; text-transform: uppercase; margin-right: 8px; background: #f4f4f4; padding: 2px 6px; border-radius: 3px; }
-        .name { font-weight: 500; color: #333; }
-        .italic-name { font-style: italic; font-weight: 600; color: #222; }
-        .author { color: #777; font-size: 13.5px; margin-left: 5px; }
-        .ko-name { color: #0066cc; margin-left: 8px; font-size: 14px; font-weight: 500; }
-
-        /* --- 푸터 스타일 --- */
-        footer { border-top: 1px solid #eee; padding: 40px 50px; display: flex; justify-content: center; flex-shrink: 0; background-color: #fff;}
-        .footer-container { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; max-width: 1200px; }
-        .footer-info { font-size: 13px; line-height: 1.8; color: #555; text-align: left; }
-        .footer-info a { color: #007bff; text-decoration: none; }
-        .footer-social { display: flex; gap: 20px; align-items: center; padding-top: 10px; }
-        .social-icon { color: #888; font-size: 20px; text-decoration: none; transition: color 0.3s ease; display: flex; align-items: center; justify-content: center; }
-        .social-icon:hover { color: #333; }
-        .naver-icon span { width: 20px; height: 20px; background-color: #888; color: #fff; border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background-color 0.3s ease; }
-        .naver-icon:hover span { background-color: #333; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive - Jiseung Kim</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script src="archive.js" defer></script>
 </head>
-<body>
-
-    <header>
-        <span class="lab-name">JISEUNG KIM WEBSITE</span>
-        <span class="univ-name">Jeonbuk National University</span>
-    </header>
-
-    <nav>
-        <ul id="nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="profile.html">Profile</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="fieldwork.html">Fieldwork</a></li>
-            <li>
-                <a href="works.html">Works</a>
-                <div class="dropdown-content">
-                    <a href="publications.html">Publications</a>
-                    <a href="presentations.html">Presentations</a>
-                </div>
-            </li>
-            <li><a href="archive.html" class="active">Archive</a></li>
-        </ul>
-    </nav>
-    
-    <main>
-        <div class="section-inner">
-            <div class="archive-header">
-                <h2>Checklist of Neuroptera in Korea</h2>
-                <div class="archive-controls">
-                    <button onclick="expandAll()">Expand All</button>
-                    <button onclick="collapseAll()">Collapse All</button>
-                </div>
-            </div>
-
-            <div class="taxonomy-tree" id="taxonomyTree">
+<body id="top" class="archive">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 헤더와 메뉴 (모든 페이지 동일: 메뉴를 바꾸면 다른 페이지도 똑같이 고쳐 주세요) -->
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" aria-label="Jiseung Kim Website home">
+        <span>Jiseung Kim Website<small>Jeonbuk National University</small></span>
+      </a>
+      <button class="burger circle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav id="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="research.html">Research</a>
+        <div class="menu">
+          <a href="works.html">Works</a>
+          <div class="submenu">
+            <a href="works.html#publications">Publications</a>
+            <a href="works.html#presentations">Presentations</a>
+          </div>
+        </div>
+        <a href="fieldwork.html">Fieldwork</a>
+        <a href="archive.html" aria-current="page">Archive</a>
+        <!-- 햄버거 메뉴에서만 보이며, 누르면 하단 연락처가 팝업으로 뜹니다 -->
+        <a class="contact-link" href="#contact" aria-haspopup="dialog">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- 본문 -->
+  <main id="main" class="wrap" tabindex="-1">
+    <a class="back" href="archive.html">Archive <svg class="icon i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="intro"><h1>Checklist of Neuroptera in Korea</h1></div>
+    <!-- 검색과 과(Family) 선택. 과 목록과 종 개수는 아래 목록에서 자동으로 만들어집니다. -->
+    <div class="filters">
+      <label class="search"><svg class="icon i-search" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6"/></svg><input type="search" id="query" aria-label="Scientific or Korean name" placeholder="Scientific or Korean name" autocomplete="off" spellcheck="false"></label>
+      <select id="family" aria-label="Family"><option value="">All families</option></select>
+    </div>
+    <div class="toolbar">
+      <span role="status" id="count">50 species</span>
+      <button data-action="expand">Expand All</button>
+      <button data-action="collapse">Collapse All</button>
+      <button data-action="reset">Reset</button>
+    </div>
+    <!-- 분류 목록: 종을 추가할 때 같은 속의 li.species-item을 복사하세요. -->
+    <div id="tree">
                 <ul>
                     <li>
                         <details open>
                             <summary><span class="rank">Order</span> <span class="name">Neuroptera</span> <span class="author">Linnaeus, 1758</span> <span class="ko-name">풀잠자리목</span></summary>
                             <ul>
                                 <li>
-                                    <details open>
+                                    <details>
                                         <summary><span class="rank">Suborder</span> <span class="name">Hemerobiiformia</span> <span class="author">Henry, 1982</span> <span class="ko-name">뱀잠자리붙이아목</span></summary>
                                         <ul>
                                             <li>
@@ -435,7 +384,7 @@
                                 </li>
 
                                 <li>
-                                    <details open>
+                                    <details>
                                         <summary><span class="rank">Suborder</span> <span class="name">Myrmeleontiformia</span> <span class="author">Henry, 1982</span> <span class="ko-name">명주잠자리아목</span></summary>
                                         <ul>
                                             <li>
@@ -570,67 +519,30 @@
                     </li>
                 </ul>
             </div>
+    <a class="circle float" href="#top" aria-label="Back to top" hidden><svg class="icon i-up" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a>
+  </main>
+  <!-- 하단 연락처 (모든 페이지 동일, Contact 팝업도 이 내용을 씁니다) -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="affiliation">
+          <strong><span lang="ko">김지승</span> ©2026 Jiseung Kim</strong>
+          <p><a href="https://www.jbnu.ac.kr"><span lang="ko">전북대학교</span> (Jeonbuk National University)</a></p>
+          <p lang="ko">(54896) 전북특별자치도 전주시 덕진구 백제대로 567</p>
         </div>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-info">
-                <strong>김지승 ©2026 Jiseung Kim</strong><br>
-                <span>
-                    Email: <a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a> (UNIVERSITY), 
-                    <a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a> (PRIVATE)
-                </span><br><br>
-                <span>
-                    <a href="https://www.jbnu.ac.kr" target="_blank" style="color: #444; font-weight: 500;">전북대학교 (Jeonbuk National University)</a><br>
-                    (54896) 전북특별자치도 전주시 덕진구 백제대로 567
-                </span>
-            </div>
-
-            <div class="footer-social">
-                <a href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" title="ResearchGate" class="social-icon">
-                    <i class="fab fa-researchgate"></i>
-                </a>
-                <a href="https://www.instagram.com/k_js_00" target="_blank" title="Instagram" class="social-icon">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://x.com/jiseungKim00" target="_blank" title="X" class="social-icon">
-                    <i class="fa-brands fa-x-twitter"></i>
-                </a>
-                <a href="https://blog.naver.com/deyrolli" target="_blank" title="Naver Blog" class="social-icon naver-icon">
-                    <span>N</span>
-                </a>
-            </div>
+        <div class="emails">
+          <span>Email (University)</span><a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a>
+          <span>Email (Private)</span><a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a>
         </div>
-    </footer>
+        <div class="socials">
+          <a class="social" href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><img src="assets/researchgate.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://www.instagram.com/k_js_00" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="assets/instagram.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://x.com/jiseungKim00" target="_blank" rel="noopener" aria-label="X" title="X"><img src="assets/x-twitter.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://blog.naver.com/deyrolli" target="_blank" rel="noopener" aria-label="Naver Blog" title="Naver Blog"><span aria-hidden="true">N</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-    <script>
-        // 현재 페이지 활성화 스크립트
-        const currentPage = window.location.pathname.split("/").pop() || "index.html";
-        const navLinks = document.querySelectorAll("#nav-list a");
-        navLinks.forEach(link => {
-            if (link.getAttribute("href") === currentPage) {
-                link.classList.add("active");
-            }
-        });
-
-        // 트리 구조 모두 펼치기
-        function expandAll() {
-            const detailsElements = document.querySelectorAll('#taxonomyTree details');
-            detailsElements.forEach((detail) => {
-                detail.setAttribute('open', '');
-            });
-        }
-
-        // 트리 구조 모두 접기 (최상단 제외)
-        function collapseAll() {
-            const detailsElements = document.querySelectorAll('#taxonomyTree details');
-            detailsElements.forEach((detail, index) => {
-                if(index > 1) { // 최상단 노린재목, 노린재아목 정도는 열어둠
-                    detail.removeAttribute('open');
-                }
-            });
-        }
-    </script>
 </body>
 </html>

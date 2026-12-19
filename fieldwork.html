@@ -1,298 +1,106 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fieldwork - Jiseung Kim</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <style>
-        /* --- 공통 레이아웃 스타일 --- */
-        body { margin: 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #666; background-color: #fcfcfc; text-align: center; min-height: 100vh; display: flex; flex-direction: column; }
-        header { padding: 40px 0 20px 0; flex-shrink: 0; background-color: #fff; }
-        .lab-name { font-size: 30px; font-weight: 500; letter-spacing: 3px; color: #777; text-transform: uppercase; }
-        .univ-name { font-size: 19px; font-weight: 100; font-style: italic; color: #ccc; margin-left: 15px; letter-spacing: 2px; font-family: 'Segoe UI', sans-serif; }
-        
-        /* 네비게이션 스타일 */
-        nav { border-top: 1px solid #eee; border-bottom: 1px solid #eee; flex-shrink: 0; background-color: #fff; }
-        nav ul { list-style: none; display: flex; justify-content: center; padding: 0; margin: 0; gap: 35px; }
-        nav li { position: relative; padding: 12px 0; }
-        nav a { text-decoration: none; color: #999; font-size: 13px; transition: all 0.3s; }
-        nav a.active { color: #333; font-weight: 700; }
-        nav a:hover { color: #333; }
-        
-        .dropdown-content { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background-color: #fff; min-width: 120px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.05); z-index: 1100; border: 1px solid #eee; padding: 5px 0; }
-        .dropdown-content a { color: #999; padding: 10px 15px; display: block; text-align: center; font-size: 12px; }
-        nav li:hover .dropdown-content { display: block; }
-        .dropdown-content a:hover { background-color: #f9f9f9; color: #333; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldwork - Jiseung Kim</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 
-        /* --- Fieldwork 레이아웃 스타일 --- */
-        main { 
-            flex-grow: 1; 
-            display: block; 
-            padding: 60px 20px 100px 20px;
-            text-align: center; 
-            max-width: 960px;
-            margin: 0 auto; 
-            width: 100%;
-            box-sizing: border-box;
-        }
-        h2 { 
-            font-size: 32px; 
-            color: #333; 
-            margin-top: 0;
-            margin-bottom: 15px; 
-            letter-spacing: 1px; 
-        }
-        .desc-text { font-size: 15px; color: #999; margin-bottom: 40px; }
-
-        /* --- iNaturalist 지도 스타일 --- */
-        .inat-map-section {
-            margin-bottom: 60px;
-            text-align: left;
-        }
-        #inat-map {
-            width: 100%;
-            height: 450px;
-            border-radius: 4px;
-            border: 1px solid #eee;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-            position: relative;
-            z-index: 1;
-        }
-        .map-caption {
-            font-size: 12px;
-            color: #999;
-            margin-top: 8px;
-            text-align: right;
-        }
-        .map-caption a {
-            color: #666;
-            text-decoration: none;
-        }
-        .map-caption a:hover {
-            color: #007bff;
-            text-decoration: underline;
-        }
-
-        /* CSS Grid를 활용한 2열 갤러리 */
-        .fieldwork-gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr); 
-            gap: 60px 40px;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .fieldwork-gallery li {
-            width: 100%;
-        }
-
-        .fieldwork-gallery li a {
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            text-align: left;
-            width: 100%;
-        }
-
-        /* 텍스트 영역 (사진 위쪽) */
-        .fw-info {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 8px;
-        }
-
-        .fw-title {
-            color: #444;
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 2px;
-            transition: color 0.3s;
-        }
-
-        .fw-date {
-            color: #888;
-            font-size: 14px;
-            font-weight: 400;
-            letter-spacing: 0.5px;
-        }
-
-        /* 썸네일 이미지 (정사각형 형태) */
-        .fw-thumbnail {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            overflow: hidden;
-            border-radius: 4px; 
-            background-color: #eaeaea;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05); 
-        }
-
-        .fw-thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; 
-            transition: transform 0.4s ease;
-        }
-
-        /* 마우스 호버 효과 */
-        .fieldwork-gallery li a:hover .fw-title {
-            color: #007bff; 
-        }
-
-        .fieldwork-gallery li a:hover .fw-thumbnail img {
-            transform: scale(1.03); 
-        }
-
-        /* 모바일 환경 */
-        @media (max-width: 768px) {
-            #inat-map {
-                height: 320px;
-            }
-            .fieldwork-gallery {
-                grid-template-columns: 1fr; 
-                gap: 40px;
-            }
-        }
-
-        /* --- 푸터 스타일 --- */
-        footer { border-top: 1px solid #eee; padding: 40px 50px; display: flex; justify-content: center; flex-shrink: 0; background-color: #fff;}
-        .footer-container { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; max-width: 1200px; }
-        .footer-info { font-size: 13px; line-height: 1.8; color: #555; text-align: left; }
-        .footer-info a { color: #007bff; text-decoration: none; }
-
-        .footer-social { display: flex; gap: 20px; align-items: center; padding-top: 10px; }
-        .social-icon { color: #888; font-size: 20px; text-decoration: none; transition: color 0.3s ease; display: flex; align-items: center; justify-content: center; }
-        .social-icon:hover { color: #333; }
-
-        .naver-icon span { width: 20px; height: 20px; background-color: #888; color: #fff; border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background-color 0.3s ease; }
-        .naver-icon:hover span { background-color: #333; }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
-
-    <header>
-        <span class="lab-name">JISEUNG KIM WEBSITE</span>
-        <span class="univ-name">Jeonbuk National University</span>
-    </header>
-
-    <nav>
-        <ul id="nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="profile.html">Profile</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li>
-                <a href="works.html">Works</a>
-                <div class="dropdown-content">
-                    <a href="publications.html">Publications</a>
-                    <a href="presentations.html">Presentations</a>
-                </div>
-            </li>
-            <li><a href="fieldwork.html">Fieldwork</a></li>
-            <li><a href="archive.html">Archive</a></li>
-        </ul>
-    </nav>
-
-    <main>
-        <h2>Fieldwork</h2>
-        <p class="desc-text">Records of insect collecting trips and field expeditions.</p>
-
-        <!-- iNaturalist 관찰 지도 -->
-        <div class="inat-map-section">
-            <div id="inat-map"></div>
-            <p class="map-caption">
-                Observations via <a href="https://www.inaturalist.org/observations?user_id=jimenn_kim" target="_blank">iNaturalist (@jimenn_kim)</a>
-            </p>
+<body id="top" class="fieldwork">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 헤더와 메뉴 (모든 페이지 동일: 메뉴를 바꾸면 다른 페이지도 똑같이 고쳐 주세요) -->
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" aria-label="Jiseung Kim Website home">
+        <span>Jiseung Kim Website<small>Jeonbuk National University</small></span>
+      </a>
+      <button class="burger circle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav id="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="research.html">Research</a>
+        <div class="menu">
+          <a href="works.html">Works</a>
+          <div class="submenu">
+            <a href="works.html#publications">Publications</a>
+            <a href="works.html#presentations">Presentations</a>
+          </div>
         </div>
-
-        <ul class="fieldwork-gallery">
-            <li>
-                <a href="#">
-                    <div class="fw-info">
-                        <span class="fw-title">Taiwan</span>
-                        <span class="fw-date">2026. II. 20-24</span>
-                    </div>
-                    <div class="fw-thumbnail">
-                        <img src="thumb_taiwan.jpg" alt="Taiwan Fieldwork">
-                    </div>
-                </a>
-            </li>
-            <li>
-                <a href="#">
-                    <div class="fw-info">
-                        <span class="fw-title">Ulsan, South Korea</span>
-                        <span class="fw-date">2025. VIII. 08</span>
-                    </div>
-                    <div class="fw-thumbnail">
-                        <img src="thumb_korea_ulsan.jpg" alt="Ulsan Fieldwork">
-                    </div>
-                </a>
-            </li>
-            <li>
-                <a href="#">
-                    <div class="fw-info">
-                        <span class="fw-title">Jeju Island, South Korea</span>
-                        <span class="fw-date">2025. VII. 24-27</span>
-                    </div>
-                    <div class="fw-thumbnail">
-                        <img src="thumb_korea_jeju.jpg" alt="Jeju Fieldwork">
-                    </div>
-                </a>
-            </li>
-        </ul>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-info">
-                <strong>김지승 ©2026 Jiseung Kim</strong><br>
-                <span>
-                    Email: <a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a> (UNIVERSITY), 
-                    <a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a> (PRIVATE)
-                </span><br><br>
-                <span>
-                    <a href="https://www.jbnu.ac.kr" target="_blank" style="color: #444; font-weight: 500;">전북대학교 (Jeonbuk National University)</a><br>
-                    (54896) 전북특별자치도 전주시 덕진구 백제대로 567
-                </span>
-            </div>
-
-            <div class="footer-social">
-                <a href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" title="ResearchGate" class="social-icon">
-                    <i class="fab fa-researchgate"></i>
-                </a>
-                <a href="https://www.instagram.com/k_js_00" target="_blank" title="Instagram" class="social-icon">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://x.com/jiseungKim00" target="_blank" title="X" class="social-icon">
-                    <i class="fa-brands fa-x-twitter"></i>
-                </a>
-                <a href="https://blog.naver.com/deyrolli" target="_blank" title="Naver Blog" class="social-icon naver-icon">
-                    <span>N</span>
-                </a>
-            </div>
+        <a href="fieldwork.html" aria-current="page">Fieldwork</a>
+        <a href="archive.html">Archive</a>
+        <!-- 햄버거 메뉴에서만 보이며, 누르면 하단 연락처가 팝업으로 뜹니다 -->
+        <a class="contact-link" href="#contact" aria-haspopup="dialog">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- 본문 -->
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="intro"><h1>Fieldwork</h1><p>Records of insect collecting trips and field expeditions.</p></div>
+    <!-- iNaturalist 관찰 지도 -->
+    <div class="inat-map-section">
+      <div id="inat-map"></div>
+      <p class="map-caption">Observations via <a href="https://www.inaturalist.org/observations?user_id=jimenn_kim" target="_blank">iNaturalist (@jimenn_kim)</a></p>
+    </div>
+    <!-- 채집 기록 카드. img는 화면용 사진, data-full은 크게 볼 때 쓰는 원본입니다. 추가할 때 article을 통째로 복사하세요. -->
+    <div class="grid"><article class="trip" id="taiwan">
+      <button class="photo" type="button" data-group="field" data-full="thumb_taiwan.jpg" aria-label="Enlarge Taiwan Fieldwork"><img src="assets/thumb_taiwan.webp" alt="Taiwan Fieldwork" loading="eager"><span class="enlarge" aria-hidden="true"></span></button>
+      <h2><svg class="icon i-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0z"/></svg> Taiwan</h2>
+      <p>2026. II. 20-24</p>
+    </article>
+    <article class="trip" id="ulsan">
+      <button class="photo" type="button" data-group="field" data-full="thumb_korea_ulsan.jpg" aria-label="Enlarge Ulsan Fieldwork"><img src="assets/thumb_korea_ulsan.webp" alt="Ulsan Fieldwork" loading="eager"><span class="enlarge" aria-hidden="true"></span></button>
+      <h2><svg class="icon i-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0z"/></svg> Ulsan, South Korea</h2>
+      <p>2025. VIII. 08</p>
+    </article>
+    <article class="trip" id="jeju">
+      <button class="photo" type="button" data-group="field" data-full="image1.jpg" aria-label="Enlarge Jeju Fieldwork"><img src="assets/thumb_korea_jeju.webp" alt="Jeju Fieldwork" loading="eager"><span class="enlarge" aria-hidden="true"></span></button>
+      <h2><svg class="icon i-pin" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0zm-5 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0z"/></svg> Jeju Island, South Korea</h2>
+      <p>2025. VII. 24-27</p>
+    </article>
+    </div>
+  </main>
+  <!-- 하단 연락처 (모든 페이지 동일, Contact 팝업도 이 내용을 씁니다) -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="affiliation">
+          <strong><span lang="ko">김지승</span> ©2026 Jiseung Kim</strong>
+          <p><a href="https://www.jbnu.ac.kr"><span lang="ko">전북대학교</span> (Jeonbuk National University)</a></p>
+          <p lang="ko">(54896) 전북특별자치도 전주시 덕진구 백제대로 567</p>
         </div>
-    </footer>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script>
-        // 네비게이션 활성화
-        const currentPage = window.location.pathname.split("/").pop() || "index.html";
-        const navLinks = document.querySelectorAll("#nav-list a");
-        navLinks.forEach(link => {
-            if (link.getAttribute("href") === currentPage) {
-                link.classList.add("active");
-                if (link.closest(".dropdown-content")) {
-                    link.closest("li").querySelector("a").classList.add("active");
-                }
-            }
-        });
-
-        // iNaturalist 지도 초기화 (초기 중심: 한국, 줌 레벨: 6)
+        <div class="emails">
+          <span>Email (University)</span><a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a>
+          <span>Email (Private)</span><a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a>
+        </div>
+        <div class="socials">
+          <a class="social" href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><img src="assets/researchgate.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://www.instagram.com/k_js_00" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="assets/instagram.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://x.com/jiseungKim00" target="_blank" rel="noopener" aria-label="X" title="X"><img src="assets/x-twitter.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://blog.naver.com/deyrolli" target="_blank" rel="noopener" aria-label="Naver Blog" title="Naver Blog"><span aria-hidden="true">N</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- 사진을 눌렀을 때 크게 보여 주는 창 -->
+  <dialog id="viewer" aria-label="Photo viewer">
+    <div class="viewer-bar">
+      <a class="original circle" href="image1.jpg" target="_blank" rel="noopener" aria-label="Open original" title="Open original"><svg class="icon i-external" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="circle" aria-label="Close photo viewer" data-action="close"><svg class="icon i-close" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
+    <button type="button" class="full-photo" aria-label="Zoom" aria-pressed="false"></button>
+    <div class="photo-bar"><button type="button" class="circle" aria-label="Previous photo" data-action="prev"><svg class="icon i-prev" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="position" aria-live="polite"></span><button type="button" class="circle" aria-label="Next photo" data-action="next"><svg class="icon i-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </dialog>
+  <!-- 지도 (Leaflet) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+        // iNaturalist 지도 초기화 (초기 중심: 동아시아, 줌 레벨: 4)
         const map = L.map('inat-map', {
     minZoom: 2, // 너무 작게 축소되는 것 방지
     worldCopyJump: true // 지도를 좌우로 넘길 때 마커 자연스럽게 유지
-}).setView([20, 20], 2);
+}).setView([31, 129], 4);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors'
@@ -301,6 +109,6 @@
         L.tileLayer('https://api.inaturalist.org/v1/points/{z}/{x}/{y}.png?user_id=jimenn_kim', {
             attribution: 'Observations &copy; iNaturalist'
         }).addTo(map);
-    </script>
+  </script>
 </body>
 </html>

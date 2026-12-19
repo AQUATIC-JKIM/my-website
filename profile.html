@@ -1,266 +1,133 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile - Jiseung Kim</title>
-    <style>
-        /* --- 공통 레이아웃 스타일 --- */
-        body { margin: 0; padding: 0; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #666; background-color: #fff; text-align: center; min-height: 100vh; display: flex; flex-direction: column; }
-        header { padding: 40px 0 20px 0; flex-shrink: 0; }
-        .lab-name { font-size: 30px; font-weight: 700; letter-spacing: 2px; color: #777; text-transform: uppercase; }
-        .univ-name { font-size: 19px; font-weight: 100; font-style: italic; color: #ccc; margin-left: 15px; letter-spacing: 2px; font-family: 'Segoe UI', sans-serif; }
-        
-        /* 네비게이션 스타일 */
-        nav { border-top: 1px solid #eee; border-bottom: 1px solid #eee; flex-shrink: 0; }
-        nav ul { list-style: none; display: flex; justify-content: center; padding: 0; margin: 0; gap: 35px; }
-        nav li { position: relative; padding: 12px 0; }
-        nav a { text-decoration: none; color: #999; font-size: 13px; transition: all 0.3s; }
-        nav a.active { color: #333; font-weight: 700; }
-        nav a:hover { color: #333; }
-        
-        .dropdown-content { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); background-color: #fff; min-width: 120px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.05); z-index: 1; border: 1px solid #eee; padding: 5px 0; }
-        .dropdown-content a { color: #999; padding: 10px 15px; display: block; text-align: center; font-size: 12px; }
-        nav li:hover .dropdown-content { display: block; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile - Jiseung Kim</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 
-        /* --- Profile 상세 및 여백 스타일 최적화 --- */
-        main { 
-            flex-grow: 1; 
-            display: block; 
-            text-align: left; 
-            max-width: 850px; 
-            margin: 0 auto; 
-            padding: 30px 20px 60px 20px; 
-        }
-        h2 { 
-            font-size: 28px; 
-            color: #333; 
-            border-bottom: 2px solid #eee; 
-            padding-bottom: 10px; 
-            margin-top: 0; 
-            margin-bottom: 40px; 
-        }
-        h3 { font-size: 20px; color: #007bff; margin-top: 50px; margin-bottom: 20px; border-left: 4px solid #007bff; padding-left: 15px; }
-        
-        .cv-item { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
-        .cv-content { flex: 1; }
-        .cv-date { color: #999; font-size: 14px; white-space: nowrap; margin-left: 20px; }
-        
-        strong { font-size: 16px; color: #444; }
-        .sub-info { color: #777; display: block; margin-top: 3px; }
-        .advisor { font-size: 14px; color: #888; font-style: italic; }
-
-        /* --- 프로필 사진 3장 나란히 배열 (화면 넘침 방지) --- */
-        .profile-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr); /* 정확히 3등분 */
-            gap: 20px; /* 사진 사이 간격 */
-            margin-bottom: 50px;
-            width: 100%; /* 화면 너비에 맞춤 */
-            box-sizing: border-box;
-        }
-        
-        .profile-gallery img {
-            width: 100%;
-            height: auto;
-            aspect-ratio: 3/4; /* 사진을 정사각형 비율로 고정 (세로가 길면 3/4 등으로 변경 가능) */
-            object-fit: cover; /* 찌그러짐 방지, 영역에 맞게 잘림 */
-            border-radius: 12px; /* 모서리 둥글게 */
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-            border: 1px solid #eee;
-            display: block;
-        }
-
-        /* 모바일 화면에서 간격 살짝 줄임 */
-        @media (max-width: 600px) {
-            .profile-gallery {
-                gap: 10px;
-            }
-        }
-
-        /* --- 푸터 스타일 및 회색 아이콘 --- */
-        footer { border-top: 1px solid #eee; padding: 40px 50px; display: flex; justify-content: center; flex-shrink: 0; }
-        .footer-container { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; max-width: 1200px; }
-        .footer-info { font-size: 13px; line-height: 1.8; color: #555; text-align: left; }
-        .footer-info a { color: #007bff; text-decoration: none; }
-
-        .footer-social { display: flex; gap: 20px; align-items: center; padding-top: 10px; }
-        .social-icon { color: #888; font-size: 20px; text-decoration: none; transition: color 0.3s ease; display: flex; align-items: center; justify-content: center; }
-        .social-icon:hover { color: #333; }
-
-        .naver-icon span { width: 20px; height: 20px; background-color: #888; color: #fff; border-radius: 50%; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background-color 0.3s ease; }
-        .naver-icon:hover span { background-color: #333; }
-
-        @keyframes fade { from { opacity: .4 } to { opacity: 1 } }
-    </style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-<body>
-
-    <header>
-        <span class="lab-name">JISEUNG KIM WEBSITE</span>
-        <span class="univ-name">Jeonbuk National University</span>
-    </header>
-
-    <nav>
-        <ul id="nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="profile.html">Profile</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li>
-                <a href="works.html">Works</a>
-                <div class="dropdown-content">
-                    <a href="publications.html">Publications</a>
-                    <a href="presentations.html">Presentations</a>
-                </div>
-            </li>
-            <li><a href="fieldwork.html">Fieldwork</a></li>
-            <li><a href="archive.html">Archive</a></li>
-        </ul>
-    </nav>
-
-    <main>
-        <h2>Profile</h2>
-
-        <!-- 사진 3장 일렬 배열 영역 (Grid 레이아웃 적용) -->
-        <div class="profile-gallery">
-            <!-- 아래 src="..." 부분에 사용할 3장의 사진 파일 이름을 넣어주세요 -->
-            <img src="photo1.jpg" alt="Fieldwork Photo 1">
-            <img src="photo2.jpg" alt="Fieldwork Photo 2">
-            <img src="photo3.jpg" alt="Fieldwork Photo 3">
+<body id="top" class="profile">
+  <a class="skip" href="#main">Skip to content</a>
+  <!-- 헤더와 메뉴 (모든 페이지 동일: 메뉴를 바꾸면 다른 페이지도 똑같이 고쳐 주세요) -->
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" aria-label="Jiseung Kim Website home">
+        <span>Jiseung Kim Website<small>Jeonbuk National University</small></span>
+      </a>
+      <button class="burger circle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      <nav id="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="profile.html" aria-current="page">Profile</a>
+        <a href="research.html">Research</a>
+        <div class="menu">
+          <a href="works.html">Works</a>
+          <div class="submenu">
+            <a href="works.html#publications">Publications</a>
+            <a href="works.html#presentations">Presentations</a>
+          </div>
         </div>
-
-        <section>
-            <h3>Education</h3>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>M.S.A. in Biology</strong>
-                    <span class="sub-info">Jeonbuk National University, Korea</span>
-                    <span class="advisor">Advisor: Prof. Dr. Sora Kim</span>
-                </div>
-                <div class="cv-date">2025–Present</div>
-            </div>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>B.S.A. in Biology</strong>
-                    <span class="sub-info">Jeonbuk National University, Korea</span>
-                </div>
-                <div class="cv-date">2019–2025</div>
-            </div>
-        </section>
-
-        <section>
-            <h3>Experiences</h3>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>Researcher</strong>
-                    <span class="sub-info">Insect Phylogeny and Evolution Lab, Jeonbuk National University</span>
-                    <span class="advisor">Advisor: Prof. Dr. Sora Kim</span>
-                </div>
-                <div class="cv-date">2025–Present</div>
-            </div>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>Undergraduate Student Researcher</strong>
-                    <span class="sub-info">Insect Phylogeny and Evolution Lab, Jeonbuk National University</span>
-                    <span class="advisor">Advisor: Prof. Dr. Sora Kim</span>
-                </div>
-                <div class="cv-date">2024–2025</div>
-            </div>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>Visiting Researcher</strong>
-                    <span class="sub-info">Natural History Museum of Jeonbuk National University</span>
-                    <span class="advisor">Principal Collaborator: Ms. Ji-in Yang</span>
-                </div>
-                <div class="cv-date">2021–2022</div>
-            </div>
-        </section>
-
-        <section>
-            <h3>Awards</h3>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>Excellence Award for Oral Presentation</strong>
-                    <span class="sub-info">2026 Fall Academic Conference of The Korean Society of Systematic Zoology (Mokpo, South Korea)</span>
-                </div>
-                <div class="cv-date">2026</div>
-            </div>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>Excellence Award for Poster Presentation</strong>
-                    <span class="sub-info">2026 Spring Conference of Korean Society of Applied Entomology (Cheongju, South Korea)</span>
-                </div>
-                <div class="cv-date">2026</div>
-            </div>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>Participation Prize in Insect Photography</strong>
-                    <span class="sub-info">2025 Autumn Conference of Korean Society of Applied Entomology (Seogwipo, South Korea)</span>
-                </div>
-                <div class="cv-date">2025</div>
-            </div>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>Grand Prize (President of KOFPI Award)</strong>
-                    <span class="sub-info">2024 Forest Insect Citizen Monitoring Program</span>
-                    <span class="sub-info" style="font-size: 13px; color: #888;">Korea Forestry Promotion Institute (KOFPI), South Korea</span>
-                </div>
-                <div class="cv-date">2024</div>
-            </div>
-            <div class="cv-item">
-                <div class="cv-content">
-                    <strong>Grand Prize (Minister of Environment Award)</strong>
-                    <span class="sub-info">2024 Biological Classification Research Paper Contest for University Students</span>
-                    <span class="sub-info" style="font-size: 13px; color: #888;">National Institute of Biological Resources (NIBR), South Korea</span>
-                </div>
-                <div class="cv-date">2024</div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-info">
-                <strong>김지승 ©2026 Jiseung Kim</strong><br>
-                <span>
-                    Email: <a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a> (UNIVERSITY), 
-                    <a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a> (PRIVATE)
-                </span><br><br>
-                <span>
-                    <a href="https://www.jbnu.ac.kr" target="_blank" style="color: #444; font-weight: 500;">전북대학교 (Jeonbuk National University)</a><br>
-                    (54896) 전북특별자치도 전주시 덕진구 백제대로 567
-                </span>
-            </div>
-
-            <div class="footer-social">
-                <a href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" title="ResearchGate" class="social-icon">
-                    <i class="fab fa-researchgate"></i>
-                </a>
-                <a href="https://www.instagram.com/k_js_00" target="_blank" title="Instagram" class="social-icon">
-                    <i class="fab fa-instagram"></i>
-                </a>
-                <a href="https://x.com/jiseungKim00" target="_blank" title="X" class="social-icon">
-                    <i class="fa-brands fa-x-twitter"></i>
-                </a>
-                <a href="https://blog.naver.com/deyrolli" target="_blank" title="Naver Blog" class="social-icon naver-icon">
-                    <span>N</span>
-                </a>
-            </div>
+        <a href="fieldwork.html">Fieldwork</a>
+        <a href="archive.html">Archive</a>
+        <!-- 햄버거 메뉴에서만 보이며, 누르면 하단 연락처가 팝업으로 뜹니다 -->
+        <a class="contact-link" href="#contact" aria-haspopup="dialog">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- 본문 -->
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="intro"><h1>Profile</h1></div>
+    <!-- 사진 세 장. 누르면 커지는 기능은 일부러 넣지 않았습니다. -->
+    <div class="gallery">
+      <img src="assets/photo1.webp" alt="Fieldwork Photo 1" loading="eager">
+      <img src="assets/photo2.webp" alt="Fieldwork Photo 2" loading="eager">
+      <img src="assets/photo3.webp" alt="Fieldwork Photo 3" loading="eager">
+    </div>
+    <!-- 아래 세 묶음은 항목 하나가 <div><dt>연도</dt><dd>내용</dd></div>입니다. 추가할 때 이 묶음을 복사하세요. -->
+    <section class="record">
+      <h2>Education</h2>
+      <dl>
+        <div><dt>2025–Present</dt><dd>
+          <strong>M.S.A. in Biology</strong>
+          <span>Jeonbuk National University, Korea</span>
+          <span class="advisor">Advisor: Prof. Dr. Sora Kim</span>
+        </dd></div>
+        <div><dt>2019–2025</dt><dd>
+          <strong>B.S.A. in Biology</strong>
+          <span>Jeonbuk National University, Korea</span>
+        </dd></div>
+      </dl>
+    </section>
+    <section class="record">
+      <h2>Experiences</h2>
+      <dl>
+        <div><dt>2025–Present</dt><dd>
+          <strong>Researcher</strong>
+          <span>Insect Phylogeny and Evolution Lab, Jeonbuk National University</span>
+          <span class="advisor">Advisor: Prof. Dr. Sora Kim</span>
+        </dd></div>
+        <div><dt>2024–2025</dt><dd>
+          <strong>Undergraduate Student Researcher</strong>
+          <span>Insect Phylogeny and Evolution Lab, Jeonbuk National University</span>
+          <span class="advisor">Advisor: Prof. Dr. Sora Kim</span>
+        </dd></div>
+        <div><dt>2021–2022</dt><dd>
+          <strong>Visiting Researcher</strong>
+          <span>Natural History Museum of Jeonbuk National University</span>
+          <span class="advisor">Principal Collaborator: Ms. Ji-in Yang</span>
+        </dd></div>
+      </dl>
+    </section>
+    <section class="record">
+      <h2>Awards</h2>
+      <dl>
+        <div><dt>2026</dt><dd>
+          <strong>Excellence Award for Oral Presentation</strong>
+          <span>2026 Fall Academic Conference of The Korean Society of Systematic Zoology (Mokpo, South Korea)</span>
+        </dd></div>
+        <div><dt>2026</dt><dd>
+          <strong>Excellence Award for Poster Presentation</strong>
+          <span>2026 Spring Conference of Korean Society of Applied Entomology (Cheongju, South Korea)</span>
+        </dd></div>
+        <div><dt>2025</dt><dd>
+          <strong>Participation Prize in Insect Photography</strong>
+          <span>2025 Autumn Conference of Korean Society of Applied Entomology (Seogwipo, South Korea)</span>
+        </dd></div>
+        <div><dt>2024</dt><dd>
+          <strong>Grand Prize (President of KOFPI Award)</strong>
+          <span>2024 Forest Insect Citizen Monitoring Program</span>
+          <span>Korea Forestry Promotion Institute (KOFPI), South Korea</span>
+        </dd></div>
+        <div><dt>2024</dt><dd>
+          <strong>Grand Prize (Minister of Environment Award)</strong>
+          <span>2024 Biological Classification Research Paper Contest for University Students</span>
+          <span>National Institute of Biological Resources (NIBR), South Korea</span>
+        </dd></div>
+      </dl>
+    </section>
+  </main>
+  <!-- 하단 연락처 (모든 페이지 동일, Contact 팝업도 이 내용을 씁니다) -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="affiliation">
+          <strong><span lang="ko">김지승</span> ©2026 Jiseung Kim</strong>
+          <p><a href="https://www.jbnu.ac.kr"><span lang="ko">전북대학교</span> (Jeonbuk National University)</a></p>
+          <p lang="ko">(54896) 전북특별자치도 전주시 덕진구 백제대로 567</p>
         </div>
-    </footer>
-
-    <script>
-        const currentPage = window.location.pathname.split("/").pop() || "index.html";
-        const navLinks = document.querySelectorAll("#nav-list a");
-        navLinks.forEach(link => {
-            if (link.getAttribute("href") === currentPage) {
-                link.classList.add("active");
-                if (link.closest(".dropdown-content")) {
-                    link.closest("li").querySelector("a").classList.add("active");
-                }
-            }
-        });
-    </script>
+        <div class="emails">
+          <span>Email (University)</span><a href="mailto:gjs0917@jbnu.ac.kr">gjs0917@jbnu.ac.kr</a>
+          <span>Email (Private)</span><a href="mailto:gjs09177@gmail.com">gjs09177@gmail.com</a>
+        </div>
+        <div class="socials">
+          <a class="social" href="https://www.researchgate.net/profile/Jiseung-Kim-5?ev=hdr_xprf" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate"><img src="assets/researchgate.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://www.instagram.com/k_js_00" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="assets/instagram.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://x.com/jiseungKim00" target="_blank" rel="noopener" aria-label="X" title="X"><img src="assets/x-twitter.svg" width="20" height="20" alt=""></a>
+          <a class="social" href="https://blog.naver.com/deyrolli" target="_blank" rel="noopener" aria-label="Naver Blog" title="Naver Blog"><span aria-hidden="true">N</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
