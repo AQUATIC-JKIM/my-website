@@ -322,9 +322,61 @@ button:disabled { opacity: .42; cursor: default; }
 .talk p { font-size: 15px; padding: 0 28px 16px 92px; }
 .badge { justify-self: start; background: #e7f3ff; padding: 3px 10px; border-radius: 30px; letter-spacing: .03em; }
 /* Fieldwork: 지도와 카드 */
-.inat-map-section { margin-bottom: 36px; }
-#inat-map { position: relative; z-index: 1; height: 450px; border: 1px solid var(--line); border-radius: var(--radius); }
-.map-caption { margin-top: 8px; font-size: 12px; text-align: right; }
+.inat-map-section { margin-bottom: 26px; }
+#inat-map {
+  position: relative; z-index: 1; height: clamp(340px, 49svh, 480px);
+  background: #c1e0f7; border-radius: 22px;
+  box-shadow: 0 0 0 1px #19364b14, 0 5px 18px #15354a0b;
+}
+#inat-map .map-base .leaflet-tile { filter: saturate(1.04) hue-rotate(13deg) contrast(.82) brightness(1.14); }
+#inat-map .map-observations .leaflet-tile { filter: drop-shadow(0 1px 1px #213b5145); }
+#inat-map .observation-pin, #inat-map .observation-cluster {
+  color: #ff603c;
+  filter: drop-shadow(0 1px 2px #3d29192e);
+}
+.observation-pin svg, .observation-cluster span {
+  display: block; width: 100%; height: 100%; transition: transform .18s ease;
+}
+.observation-pin svg { transform-origin: bottom center; }
+.observation-cluster span {
+  display: grid; place-items: center; border-radius: 50%; border: 2px solid white;
+  color: white; background: #df4725;
+  font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .observation-pin:hover svg, .observation-cluster:hover span { transform: scale(1.12); }
+}
+#inat-map .leaflet-control-zoom, #inat-map .map-reset {
+  margin: 0 14px 10px 0; border: 0; border-radius: 24px;
+  background: linear-gradient(145deg, #ffffffeb, #ffffffa8 55%, #ffffffd9);
+  -webkit-backdrop-filter: blur(8px) saturate(145%);
+  backdrop-filter: blur(8px) saturate(145%);
+  box-shadow: inset 1px 1px 1px #fff, inset -1px -1px 1px #ffffff99,
+              0 0 0 1px #19364b12, 0 2px 5px #15354a11, 0 6px 18px #15354a14;
+}
+#inat-map .leaflet-control-zoom a, #inat-map .map-reset {
+  display: grid; place-items: center; width: 42px; height: 42px; color: var(--ink); border-radius: 50%;
+  transition: background-color .18s, scale .2s;
+}
+#inat-map .leaflet-control-zoom a { border: 0; background: transparent; }
+#inat-map .leaflet-control-zoom::after {
+  content: ""; position: absolute; top: 50%; left: 10px; right: 10px; height: 1px; background: #1d33401f;
+}
+#inat-map .leaflet-control-zoom a.leaflet-disabled { opacity: .35; }
+#inat-map .leaflet-control-zoom a:not(.leaflet-disabled):hover, #inat-map .map-reset:hover { background-color: white; }
+#inat-map .leaflet-control-zoom a:active, #inat-map .map-reset:active { scale: .92; }
+#inat-map .leaflet-control-zoom a:focus-visible, #inat-map .map-reset:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: -3px;
+}
+#inat-map .leaflet-control-attribution {
+  margin: 0 9px 8px 0; padding: 3px 8px; border-radius: 9px;
+  font: 11px/1.35 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  background: #ffffffda; color: #42586a; text-align: right;
+}
+#inat-map .leaflet-control-attribution a { color: inherit; }
+.map-caption { margin-top: 9px; font-size: 12px; text-align: right; }
+.map-caption a { color: var(--ink); }
 .map-caption a:hover { text-decoration: underline; }
 .trip .photo { border-radius: 0; border-bottom: 1px solid var(--line); outline-offset: -4px; }
 .trip img { aspect-ratio: 1.24; }
@@ -564,12 +616,14 @@ select:hover { background-color: #f5f5f7; }
 /* 기기에서 "동작 줄이기"나 "투명도 줄이기"를 켠 사람을 위한 설정 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+  #inat-map .leaflet-control-zoom a, #inat-map .map-reset { scale: none; }
   .enlarge::before, .circle::before { transform: none !important; }
   .enlarge, .circle, .pages button, .toolbar button { scale: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .circle, .enlarge, .switch, select, .toolbar button, .pages button { background: white; backdrop-filter: none; -webkit-backdrop-filter: none; }
   select { background: var(--chevron), white; }
+  #inat-map .leaflet-control-zoom, #inat-map .map-reset { background: white; }
   .enlarge::before, .circle::before { display: none; }
 }
 /* 아주 좁은 휴대폰 */
@@ -612,8 +666,9 @@ select:hover { background-color: #f5f5f7; }
   .topic p, .trip p { font-size: 12.5px; }
   .trip p { margin-top: 4px; }
   .trip { grid-template-columns: 30% 1fr; border-radius: 16px; }
-  #inat-map { height: 285px; }
-  #inat-map .leaflet-control-attribution { font-size: 9px; }
+  #inat-map { height: 312px; border-radius: 18px; }
+  #inat-map .leaflet-control-zoom, #inat-map .map-reset { margin-right: 9px; margin-bottom: 7px; }
+  #inat-map .leaflet-control-attribution { font-size: clamp(9px, 2.8vw, 10px); max-width: calc(90vw - 20px); }
   .map-caption { font-size: 11px; }
   :is(.grid, .plate) .enlarge { width: 25px; height: 25px; }
   .plates { gap: 8px; }
