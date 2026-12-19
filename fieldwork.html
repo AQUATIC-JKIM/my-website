@@ -289,7 +289,10 @@
         });
 
         // iNaturalist 지도 초기화 (초기 중심: 한국, 줌 레벨: 6)
-        const map = L.map('inat-map').setView([36.0, 127.8], 6);
+        const map = L.map('inat-map', {
+    minZoom: 2, // 너무 작게 축소되는 것 방지
+    worldCopyJump: true // 지도를 좌우로 넘길 때 마커 자연스럽게 유지
+}).setView([20, 20], 2);
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
             attribution: '&copy; OpenStreetMap contributors'
