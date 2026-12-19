@@ -98,8 +98,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script>
-    const initialCenter = [31, 129];
-    const initialZoom = 4;
+    const initialCenter = [35.7, matchMedia('(max-width: 860px)').matches ? 128.25 : 129];
+    const initialZoom = 6;
     const map = L.map('inat-map', {
       minZoom: 2,
       worldCopyJump: true,

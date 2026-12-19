@@ -574,7 +574,7 @@ select:hover { background-color: #f5f5f7; }
   .fold > summary::after { right: 4px; }
   .grid { grid-template-columns: 1fr; gap: 12px; }
   .inat-map-section { margin-bottom: 20px; }
-  #inat-map { height: 320px; }
+  #inat-map { height: 352px; }
   .trip { display: grid; grid-template-columns: 36% 1fr; border-radius: 20px; }
   .research main { padding: 14px 0 16px; }
   .research .intro { margin-bottom: 12px; }
@@ -666,8 +666,8 @@ select:hover { background-color: #f5f5f7; }
   .topic p, .trip p { font-size: 12.5px; }
   .trip p { margin-top: 4px; }
   .trip { grid-template-columns: 30% 1fr; border-radius: 16px; }
-  #inat-map { height: 312px; border-radius: 18px; }
-  #inat-map .leaflet-control-zoom, #inat-map .map-reset { margin-right: 9px; margin-bottom: 7px; }
+  #inat-map { border-radius: 18px; }
+  #inat-map .leaflet-control-zoom, #inat-map .map-reset { bottom: 56px; margin-right: 9px; margin-bottom: 7px; }
   #inat-map .leaflet-control-attribution { font-size: clamp(9px, 2.8vw, 10px); max-width: calc(90vw - 20px); }
   .map-caption { font-size: 11px; }
   :is(.grid, .plate) .enlarge { width: 25px; height: 25px; }
